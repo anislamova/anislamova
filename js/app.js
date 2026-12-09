@@ -16,26 +16,6 @@
   function tr(s) { var D = window.SITE_EN; return (lang === 'en' && D && Object.prototype.hasOwnProperty.call(D, s)) ? D[s] : s; }
   function esc(s) { return tr(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  /* без руху: поважаємо prefers-reduced-motion */
-  var REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches), SMOOTH = REDUCED ? 'auto' : 'smooth';
-  /* розміри зображень (js/img-meta.js): width/height проти стрибків сторінки + srcset для великих фото */
-  var IM = S.imgs || {}, DECK_SIZES = '(max-width:860px) 86vw, 560px', OTH_SIZES = '(max-width:860px) 50vw, 300px', FIG_SIZES = '(max-width:760px) 100vw, 1200px';
-  function dimAttr(src) { var m = IM[src]; return m ? ' width="' + m[0] + '" height="' + m[1] + '"' : ''; }
-  function ssAttr(src, sizes) { var m = IM[src]; return m && m[2] ? ' srcset="' + src.replace(/\.webp$/, '-800.webp') + ' 800w, ' + src + ' ' + m[0] + 'w" sizes="' + sizes + '"' : ''; }
-  function setDim(img, src) { var m = IM[src]; if (m) { img.width = m[0]; img.height = m[1]; } }
-  function setSS(img, src, sizes) { var m = IM[src]; if (m && m[2]) { img.srcset = src.replace(/\.webp$/, '-800.webp') + ' 800w, ' + src + ' ' + m[0] + 'w'; img.sizes = sizes; } }
-  /* відео нижче першого екрана вантажиться лише коли до нього доскролили; зупиняється, коли воно поза екраном */
-  function lazyVideo(v, src) {
-    var started = false, inView = false;
-    function start() { if (started) return; started = true; v.preload = 'metadata'; v.addEventListener('loadeddata', function () { if (inView && !REDUCED) v.play().catch(function () {}); }); v.src = src; }
-    if (!('IntersectionObserver' in window)) { start(); return; }
-    new IntersectionObserver(function (en) {
-      inView = en[0].isIntersecting;
-      if (inView) { start(); if (v.readyState >= 2 && !REDUCED) v.play().catch(function () {}); } else v.pause();
-    }, { rootMargin: '200px' }).observe(v);
-  }
-  /* подія успішної заявки для аналітики (спрацьовує, лише якщо тег підключено) */
-  function trackLead() { try { if (window.gtag) gtag('event', 'generate_lead'); if (window.fbq) fbq('track', 'Lead'); if (window.clarity) clarity('event', 'generate_lead'); } catch (e) {} }
 
   /* ---------------- i18n ---------------- */
   var LANGS = { uk: 'ua', en: 'en' }, lang = store('lang');
@@ -57,10 +37,8 @@
     });
     $$('[data-t-aria]').forEach(function (n) { n.setAttribute('aria-label', get(n.getAttribute('data-t-aria'))); });
     $$('[data-t-alt]').forEach(function (n) { n.setAttribute('alt', get(n.getAttribute('data-t-alt'))); });
-    $$('[data-lang]').forEach(function (b) { var on = b.getAttribute('data-lang') === lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    $$('[data-open]').forEach(function (a) { var c = a.closest('.pc'); if (c) a.setAttribute('aria-label', get('works.open') + ': ' + get('projects.' + c.getAttribute('data-i') + '.title')); }); /* різні підписи замість п'яти однакових «Відкрити кейс» */
+    $$('[data-lang]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
     document.title = get('meta.title');
-    var md = $('meta[name=description]'); if (md) md.setAttribute('content', get('meta.description'));
     $('#ctMail').textContent = CFG.email; $('#ctMail').href = 'mailto:' + CFG.email;
     $('#ctTg').textContent = '@' + CFG.telegram; $('#ctTg').href = 'https://t.me/' + CFG.telegram;
     $('#ctIg').textContent = CFG.instagram; $('#ctIg').href = 'https://instagram.com/' + CFG.instagram;
@@ -109,11 +87,11 @@
   S.projects.forEach(function (p, i) {
     var c = el('article', 'pc ' + p.color), im = c.appendChild(el('div', 'im')), img = im.appendChild(el('img'));
     var list = p.imgs && p.imgs.length ? p.imgs : [p.img];
-    setDim(img, list[0]); setSS(img, list[0], DECK_SIZES); img.src = list[0]; img.loading = 'lazy'; img.decoding = 'async'; img.style.objectPosition = p.pos; img.setAttribute('data-t-alt', 'projects.' + i + '.title');
+    img.src = list[0]; img.loading = i < 2 ? 'eager' : 'lazy'; img.decoding = 'async'; img.style.objectPosition = p.pos; img.setAttribute('data-t-alt', 'projects.' + i + '.title');
     if (list.length > 1) {
       var extra = [img];
-      list.slice(1).forEach(function (u) { var m = im.appendChild(el('img', 'off')); setDim(m, u); setSS(m, u, DECK_SIZES); m.src = u; m.loading = 'lazy'; m.decoding = 'async'; m.style.objectPosition = p.pos; m.alt = ''; extra.push(m); });
-      var k = 0; if (!REDUCED) setInterval(function () { if (document.hidden) return; extra[k].classList.add('off'); k = (k + 1) % extra.length; extra[k].classList.remove('off'); }, 2800);
+      list.slice(1).forEach(function (u) { var m = im.appendChild(el('img', 'off')); m.src = u; m.loading = 'lazy'; m.decoding = 'async'; m.style.objectPosition = p.pos; m.alt = ''; extra.push(m); });
+      var k = 0; setInterval(function () { if (document.hidden) return; extra[k].classList.add('off'); k = (k + 1) % extra.length; extra[k].classList.remove('off'); }, 2800);
     }
     var tx = c.appendChild(el('div', 'tx'));
     var h = tx.appendChild(el('h3')); h.setAttribute('data-t', 'projects.' + i + '.title');
@@ -127,9 +105,9 @@
   for (var oi = 0; oi < slots; oi++) {
     var oc = el('div', 'oc'), od = OT[oi];
     if (od) {
-      if (od.slug) { oc = el('a', 'oc full'); oc.href = '#case-' + od.slug; } else if (od.href) { oc = el('a', 'oc full ext'); oc.href = od.href; oc.target = '_blank'; oc.rel = 'noopener noreferrer'; } else oc.className = 'oc full';
-      if (od.img) { var oim = el('img'); setDim(oim, od.img); setSS(oim, od.img, OTH_SIZES); oim.loading = 'lazy'; oim.decoding = 'async'; oim.alt = ''; oim.src = od.img; oc.appendChild(oim); }
-      if (od.video) { var ov = el('video'); ov.muted = true; ov.loop = true; ov.playsInline = true; ov.setAttribute('muted', ''); ov.setAttribute('playsinline', ''); ov.setAttribute('aria-hidden', 'true'); ov.tabIndex = -1; ov.preload = 'none'; ov.poster = od.img || ''; oc.appendChild(ov); lazyVideo(ov, od.video); }
+      if (od.slug) { oc = el('a', 'oc full'); oc.href = '#case-' + od.slug; } else if (od.href) { oc = el('a', 'oc full ext'); oc.href = od.href; oc.target = '_blank'; oc.rel = 'noopener'; } else oc.className = 'oc full';
+      if (od.img) oc.appendChild(el('img')).src = od.img;
+      if (od.video) { var ov = el('video'); ov.muted = true; ov.loop = true; ov.playsInline = true; ov.setAttribute('muted', ''); ov.setAttribute('playsinline', ''); ov.preload = 'metadata'; ov.src = od.video; ov.poster = od.img || ''; oc.appendChild(ov); (function (v) { v.addEventListener('loadeddata', function () { v.play().catch(function () {}); }); })(ov); }
       if (od.title) { var ob = oc.appendChild(el('b', null, esc(od.title))); ob.setAttribute('data-ot', od.title); }
     }
     oth.appendChild(oc);
@@ -146,9 +124,9 @@
   $('#logo').addEventListener('click', function (e) {
     e.preventDefault(); closeMenu();
     if (document.body.classList.contains('case-open') || /^#case-/.test(location.hash)) { savedY = 0; location.hash = 'top'; route(); toTop(); }
-    else window.scrollTo({ top: 0, behavior: SMOOTH });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  $('#skCta').addEventListener('click', function (e) { e.preventDefault(); $('#exp-sec').scrollIntoView({ behavior: SMOOTH }); });
+  $('#skCta').addEventListener('click', function (e) { e.preventDefault(); $('#exp-sec').scrollIntoView({ behavior: 'smooth' }); });
   var navSecs = ['works', 'about', 'contact'].map(function (id) { return { id: id, el: document.getElementById(id), a: $('[data-nav=' + id + ']') }; });
   function navActive() {
     var cur = '', y = innerHeight * .45;
@@ -157,7 +135,7 @@
   }
 
   /* ---------------- прогрес скролу: GSAP ScrollTrigger, якщо завантажився, інакше рахуємо самі ---------------- */
-  var hasST = !!(window.gsap && window.ScrollTrigger);
+  var hasST = false; /* ScrollTrigger свідомо вимкнено: його кешовані позиції "їхали" після завантаження шрифтів і картинок; рахуємо прогрес самі, від реального положення секції */
   if (hasST) gsap.registerPlugin(ScrollTrigger);
   function Prog(elm) {
     var o = { p: 0, st: null };
@@ -226,7 +204,7 @@
   }
   sizeWorks();
   function renderWorks(p, dt) {
-    var a = p * (N - 1), prev = ca; ca += (a - ca) * (1 - Math.exp(-dt * 9)); if (Math.abs(a - ca) < .0008) ca = a;
+    var a = clamp((p - .1) / .8, 0, 1) * (N - 1), prev = ca; /* коротка пауза на першій і останній картці, щоб їх можна було розгледіти й відкрити */ ca += (a - ca) * (1 - Math.exp(-dt * 9)); if (Math.abs(a - ca) < .0008) ca = a;
     var v = (ca - prev) / Math.max(dt, .001) * .1, av = Math.min(Math.abs(v), 1), dw = deck.clientWidth, step = Math.min(dw * .8, 900);
     cards.forEach(function (c, i) {
       var d = i - ca, ad = Math.abs(d);
@@ -244,7 +222,7 @@
   function goProject(i) {
     i = clamp(i, 0, N - 1);
     var top = works.getBoundingClientRect().top + scrollY, y = top + (i / (N - 1)) * (works.offsetHeight - innerHeight);
-    window.scrollTo({ top: y, behavior: SMOOTH });
+    window.scrollTo({ top: y, behavior: 'smooth' });
   }
   $('#wPrev').addEventListener('click', function () { goProject(curIdx - 1); });
   $('#wNext').addEventListener('click', function () { goProject(curIdx + 1); });
@@ -265,11 +243,10 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var fd = new FormData(form);
-    if (String(fd.get('_gotcha') || '').trim()) { form.reset(); say('ok', 'contact.form.ok'); return; } /* пастка для ботів: людина це поле не бачить */
     if (!String(fd.get('name')).trim() || !String(fd.get('contact')).trim() || !String(fd.get('task')).trim()) { say('err', 'contact.form.required'); return; }
     if (!CFG.formEndpoint) { say('test', 'contact.form.test'); return; }
     fetch(CFG.formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: fd })
-      .then(function (r) { if (!r.ok) throw 0; form.reset(); say('ok', 'contact.form.ok'); trackLead(); }).catch(function () { say('err', 'contact.form.fail'); });
+      .then(function (r) { if (!r.ok) throw 0; form.reset(); say('ok', 'contact.form.ok'); }).catch(function () { say('err', 'contact.form.fail'); });
   });
 
   /* ---------------- головний цикл ---------------- */
@@ -290,16 +267,8 @@
 
   /* ---------------- сторінки кейсів: #case-slug ---------------- */
   var caseView = $('#caseView'), savedY = 0, inCase = false, CASES = S.cases || {};
-  /* слово з мемом при наведенні (SITE.tips); лише перше входження в абзаці */
-  function tipify(h) {
-    var T = S.tips || {};
-    Object.keys(T).forEach(function (w) {
-      h = h.replace(new RegExp('\\b(' + w + ')\\b', 'i'), function (m) { return '<span class="tip" tabindex="0">' + m + '<img class="tip-img" src="' + attr(T[w].img) + '" width="100" height="100" alt="" loading="lazy" decoding="async"></span>'; });
-    });
-    return h;
-  }
   function attr(s) { return esc(String(s)).replace(/"/g, '&quot;'); }
-  function figHTML(f) { return '<figure class="cv-fig' + (f.mh ? ' mh' : '') + '"><img src="' + attr(f.src) + '"' + dimAttr(f.src) + ssAttr(f.src, FIG_SIZES) + ' alt="' + attr(f.alt || '') + '" loading="lazy" decoding="async">' + (f.cap ? '<figcaption>' + esc(f.cap) + '</figcaption>' : '') + '</figure>'; }
+  function figHTML(f) { return '<figure class="cv-fig' + (f.mh ? ' mh' : '') + '"><img src="' + attr(f.src) + '" alt="' + attr(f.alt || '') + '" loading="lazy" decoding="async">' + (f.cap ? '<figcaption>' + esc(f.cap) + '</figcaption>' : '') + '</figure>'; }
   function figsHTML(a, b) { var n = a.length, cls = n === 1 ? 'one' : n === 2 ? 'two' : n === 3 ? 'three' : ''; if (b && b.cols === 2) cls = 'two'; if (b && b.wide) cls += ' wide'; if (b && b.eq) cls += ' eq'; if (!a.length) return ''; var nm = a.filter(function (f) { return !/cases\/st-/.test(f.src); }), st = a.filter(function (f) { return /cases\/st-/.test(f.src); }); return '<div class="cv-figs ' + cls + '">' + nm.map(figHTML).join('') + (st.length ? '<div class="cv-stk">' + st.map(figHTML).join('') + '</div>' : '') + '</div>'; }
   var ICO = {
     flame: '<path d="M12 3c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.2 2-4.2.3 1.6 1 2.2 1.8 2.4C11.2 8.6 11 5.8 12 3z"/>',
@@ -320,14 +289,14 @@
   function icoHTML(k) { return ICO[k] ? '<span class="ico cv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICO[k] + '</svg></span>' : ''; }
   function flipHTML(f, b) {
     var o = '<div class="cv-flips' + (b && b.ar ? ' stk' : '') + '"' + (b && b.ar ? ' style="--ar:' + attr(b.ar) + ';--rad:' + attr(b.rad || '26px') + '"' : '') + '>';
-    for (var i = 0; i + 1 < f.length; i += 2) o += '<button type="button" class="cv-flip" aria-pressed="false" aria-label="' + attr(tr(f[i].cap || '') + tr(' — перевернути картку')) + '"><span class="in"><img class="fr" src="' + attr(f[i].src) + '"' + dimAttr(f[i].src) + ' alt="' + attr(f[i].alt || '') + '" loading="lazy" decoding="async"><img class="bk" src="' + attr(f[i + 1].src) + '"' + dimAttr(f[i + 1].src) + ' alt="' + attr(f[i + 1].alt || '') + '" loading="lazy" decoding="async"></span>' + (f[i].cap ? '<span class="cv-pill">' + esc(f[i].cap) + '</span>' : '') + '</button>';
+    for (var i = 0; i + 1 < f.length; i += 2) o += '<button type="button" class="cv-flip" aria-pressed="false" aria-label="' + attr(tr(f[i].cap || '') + tr(' — перевернути картку')) + '"><span class="in"><img class="fr" src="' + attr(f[i].src) + '" alt="' + attr(f[i].alt || '') + '" loading="lazy" decoding="async"><img class="bk" src="' + attr(f[i + 1].src) + '" alt="' + attr(f[i + 1].alt || '') + '" loading="lazy" decoding="async"></span>' + (f[i].cap ? '<span class="cv-pill">' + esc(f[i].cap) + '</span>' : '') + '</button>';
     return o + '</div>';
   }
   function showHTML(b) {
     var n = b.items.length;
     return '<section class="cv-show" style="--n:' + n + '" data-n="' + n + '"><div class="cv-show-pin">' + (b.h ? '<h2 class="cv-show-h">' + esc(b.h) + '</h2>' : '') +
       '<div class="cv-show-stage"><div class="cv-show-l">' + b.items.map(function (it) { return '<div class="cv-sl"><h3>' + esc(it.title) + '</h3>' + (it.author ? '<p>' + esc(it.author) + '</p>' : '') + '</div>'; }).join('') + '</div>' +
-      '<div class="cv-show-cov">' + b.items.map(function (it) { return '<img class="cv-sc" src="' + attr(it.img) + '"' + dimAttr(it.img) + ' alt="' + attr(it.title) + '" loading="lazy" decoding="async">'; }).join('') + '</div>' +
+      '<div class="cv-show-cov">' + b.items.map(function (it) { return '<img class="cv-sc" src="' + attr(it.img) + '" alt="' + attr(it.title) + '" decoding="async">'; }).join('') + '</div>' +
       '<div class="cv-show-r">' + b.items.map(function (it) { return '<div class="cv-sr">' + (it.credit ? '<p class="cr' + (it.credit === 'Проєкт створений за брифом видавництва.' ? ' one' : '') + '">' + esc(it.credit) + '</p>' : '') + (it.roles ? '<h4>' + esc(it.lab || 'Мій внесок') + '</h4><ul>' + it.roles.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' : '') + (it.note ? '<p class="nt">' + esc(it.note) + '</p>' : '') + '</div>'; }).join('') + '</div></div>' +
       '</div></section>';
   }
@@ -377,9 +346,9 @@
     (c.blocks || []).forEach(function (b) {
       if (b.type === 'showcase') { h += showHTML(b); return; }
       if (b.type === 'videos') { h += '<section class="cv-vids">' + b.videos.map(function (v) { return '<video class="cv-vid" src="' + attr(v.src) + '" poster="' + attr(v.poster || '') + '" muted loop playsinline preload="metadata" aria-label="' + attr(v.alt || '') + '"></video>'; }).join('') + '</section>'; return; }
-      if (b.type === 'link') { h += '<p class="cv-linkrow"><a class="btn cv-link" href="' + attr(b.url) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(b.label) + ' ↗</span></a></p>'; return; }
+      if (b.type === 'link') { h += '<p class="cv-linkrow"><a class="btn cv-link" href="' + attr(b.url) + '" target="_blank" rel="noopener"><span>' + esc(b.label) + ' ↗</span></a></p>'; return; }
       h += '<section class="cv-chap' + (b.type === 'steps' ? ' st' : '') + '">' + icoHTML(b.ico) + (b.h ? (b.hM ? '<h2><span class="hd">' + esc(b.h) + '</span><span class="hm">' + esc(b.hM) + '</span></h2>' : '<h2>' + esc(b.h) + '</h2>') : '') + (b.p || []).map(function (p, pi) { var m = b.pM && b.pM[pi]; return m ? '<p class="dk">' + esc(p) + '</p><p class="mb">' + esc(m) + '</p>' : '<p>' + esc(p) + '</p>'; }).join('');
-      if (b.type === 'steps') h += '<div class="cv-steps' + (b.sico ? ' ic' : '') + '">' + b.steps.map(function (s, si) { return '<div>' + (b.sico ? icoHTML(b.sico[si]) : '') + '<h3>' + esc(s[0]) + '</h3><p>' + tipify(esc(s[1])) + '</p></div>'; }).join('') + '</div>';
+      if (b.type === 'steps') h += '<div class="cv-steps' + (b.sico ? ' ic' : '') + '">' + b.steps.map(function (s, si) { return '<div>' + (b.sico ? icoHTML(b.sico[si]) : '') + '<h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></div>'; }).join('') + '</div>';
       else if (b.type === 'items') h += b.items.map(function (it) { return '<div class="cv-item"><h3>' + esc(it.h) + '</h3>' + (it.p ? '<p>' + esc(it.p) + '</p>' : '') + figsHTML(it.figs || []) + '</div>'; }).join('');
       else if (b.flip) h += flipHTML(b.figs || [], b);
       else h += figsHTML(b.figs || [], b);
@@ -396,7 +365,7 @@
       if (!inCase) savedY = window.scrollY;
       if (!inCase) countDone = {}; caseView.innerHTML = caseHTML(slug); caseView.hidden = false; postCase(slug); caseView.setAttribute('data-slug', slug);
       document.body.classList.add('case-open'); inCase = true; toTop();
-      var pi = S.projects.findIndex(function (p) { return p.slug === slug; }); document.title = (pi < 0 ? tr(CASES[slug].title) : get('projects.' + pi + '.title')) + ' · ' + get('meta.brand');
+      var pi = S.projects.findIndex(function (p) { return p.slug === slug; }); document.title = (pi < 0 ? tr(CASES[slug].title) : get('projects.' + pi + '.title')) + ' · ' + get('meta.title');
     } else if (inCase) {
       inCase = false; caseView.hidden = true; caseView.innerHTML = ''; document.body.classList.remove('case-open');
       document.title = get('meta.title'); sizeWorks(); if (hasST) ScrollTrigger.refresh();
