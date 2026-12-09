@@ -251,7 +251,7 @@ window.SITE.cases = {
   "brief": [
    [
     "Задача",
-    "Візуальний образ кав'ярні був брутальним, а гості переважно чоловіками. Потрібно було розширити цільову аудиторію, не втратити постійних гостей і збільшувати обороти закладу."
+    "Візуальний образ кав'ярні був брутальним, а гості переважно були чоловіками. Розширити цільову аудиторію, не втратити постійних гостей і збільшувати обороти закладу."
    ],
    [
     "Підхід",
@@ -299,12 +299,12 @@ window.SITE.cases = {
     ],
     "figs": [
      {
-      "src": "img/cases/cap-cards-stack.webp",
+      "src": "cases/cap-cards-stack.webp",
       "alt": "Картки лояльності Capulus",
       "cap": ""
      },
      {
-      "src": "img/cases/cap-cards-float.webp",
+      "src": "cases/cap-cards-float.webp",
       "alt": "Картки лояльності Capulus, лицьовий бік і правила",
       "cap": ""
      }
@@ -319,24 +319,24 @@ window.SITE.cases = {
     ],
     "figs": [
      {
-      "src": "img/cases/cap-hot.webp",
+      "src": "cases/cap-hot.webp",
       "alt": "Сезонне меню, гарячі напої",
       "cap": "Сезонне меню, гарячі напої."
      },
      {
-      "src": "img/cases/cap-seasonal.webp",
+      "src": "cases/cap-seasonal.webp",
       "alt": "Сезонне меню, холодні напої",
       "cap": "Сезонне меню, холодні напої."
      },
      {
-      "src": "img/cases/cap-drip.webp",
+      "src": "cases/cap-drip.webp",
       "alt": "Плакат дріп-кави Fireberry",
       "cap": "Дріп-кава Fireberry, плакат."
      },
      {
-      "src": "img/cases/cap-techcard.webp",
+      "src": "cases/cap-techcard.webp",
       "alt": "Тех-карта кількості еспресо",
-      "cap": "Тех-карта кількості еспресо для бариста: кружечки означають порції еспресо, краплі означають молоко, вершки й воду. Читається за секунди, без довгого тексту."
+      "cap": "Тех-карта кількості еспресо для бариста. Задача: спростити та оптимізувати роботу бариста. Зчитується за секунди, без довгого тексту."
      }
     ]
    }
@@ -371,7 +371,7 @@ window.SITE.cases = {
    ],
    [
     "Як ми працювали",
-    "Разом із командою проводили брейнштроми й доходили до ідей. Я розробляла концепцію банерів у метро, збирала макети й готувала їх до друку."
+    "Разом із командою проводили брейнштроми й доходили до ідей. Робили research, обирали загальний вектор концепції всіх рекламних компаній, фестивалю, збирала макети й готувала їх до друку."
    ],
    [
     "Строки",
@@ -395,7 +395,7 @@ window.SITE.cases = {
     ],
     "figs": [
      {
-      "src": "img/cases/yk-stand.webp",
+      "src": "cases/yk-stand.webp",
       "alt": "Стенд Yakaboo на фестивалі «Книжкова країна»",
       "cap": ""
      }
@@ -409,12 +409,12 @@ window.SITE.cases = {
     ],
     "figs": [
      {
-      "src": "img/cases/yk-shopper.webp",
+      "src": "cases/yk-shopper.webp",
       "alt": "Шопер Yakaboo з рожевими петлями",
       "cap": "Шопер."
      },
      {
-      "src": "img/cases/yk-stickers.webp",
+      "src": "cases/yk-stickers.webp",
       "alt": "Аркуші наліпок Yakaboo",
       "cap": "Аркуші наліпок."
      }
@@ -428,7 +428,7 @@ window.SITE.cases = {
     ],
     "figs": [
      {
-      "src": "img/cases/yk-box.webp",
+      "src": "cases/yk-box.webp",
       "alt": "Коробки Yakaboo «Читати завжди ОК»",
       "cap": ""
      }
@@ -438,7 +438,7 @@ window.SITE.cases = {
     "type": "chap",
     "h": "Листівки",
     "p": [
-     "Листівки для замовлень: їх вкладають людям, у яких день народження. Концепція повністю моя."
+     "Листівки для замовлень: їх вкладають в замовлення людям, у яких день народження. Концепція повністю моя."
     ],
     "figs": [
      {
@@ -524,32 +524,32 @@ window.SITE.cases = {
     ],
     "figs": [
      {
-      "src": "img/cases/vatra-banner.webp",
+      "src": "cases/vatra-banner.webp",
       "alt": "Банер «Ватра»",
       "cap": ""
      },
      {
-      "src": "img/cases/vatra-poster-a3.webp",
+      "src": "ases/vatra-poster-a3.webp",
       "alt": "Плакат «Ватра» з QR-кодом",
       "cap": "Плакат із QR-кодом на донат."
      },
      {
-      "src": "img/cases/st-flame.webp",
+      "src": "cases/st-flame.webp",
       "alt": "Стікер-полум'я",
       "cap": ""
      },
      {
-      "src": "img/cases/st-camp.webp",
+      "src": "cases/st-camp.webp",
       "alt": "Стікер з нічним табором",
       "cap": ""
      },
      {
-      "src": "img/cases/st-stitch.webp",
+      "src": "cases/st-stitch.webp",
       "alt": "Стікер зі стібками",
       "cap": ""
      },
      {
-      "src": "img/cases/st-vogonyk.webp",
+      "src": "cases/st-vogonyk.webp",
       "alt": "Стікер-вогник",
       "cap": ""
      }
@@ -565,52 +565,52 @@ window.SITE.cases = {
     ],
     "figs": [
      {
-      "src": "img/cases/zm-c1.webp",
+      "src": "cases/zm-c1.webp",
       "alt": "Картка 1, лицьова сторона",
       "cap": "100 грн / міс · Любитель шкільних булочок"
      },
      {
-      "src": "img/cases/zm-c1b.webp",
+      "src": "cases/zm-c1b.webp",
       "alt": "Картка 1, зворот",
       "cap": "100 грн / міс · Любитель шкільних булочок · зворот"
      },
      {
-      "src": "img/cases/zm-c2.webp",
+      "src": "cases/zm-c2.webp",
       "alt": "Картка 2, лицьова сторона",
       "cap": "250 грн / міс · Черговий по класу"
      },
      {
-      "src": "img/cases/zm-c2b.webp",
+      "src": "cases/zm-c2b.webp",
       "alt": "Картка 2, зворот",
       "cap": "250 грн / міс · Черговий по класу · зворот"
      },
      {
-      "src": "img/cases/zm-c3.webp",
+      "src": "cases/zm-c3.webp",
       "alt": "Картка 3, лицьова сторона",
       "cap": "500 грн / міс · Олімпіадник"
      },
      {
-      "src": "img/cases/zm-c3b.webp",
+      "src": "cases/zm-c3b.webp",
       "alt": "Картка 3, зворот",
       "cap": "500 грн / міс · Олімпіадник · зворот"
      },
      {
-      "src": "img/cases/zm-c4.webp",
+      "src": "cases/zm-c4.webp",
       "alt": "Картка 4, лицьова сторона",
       "cap": "1000 грн / міс · Активіст школи"
      },
      {
-      "src": "img/cases/zm-c4b.webp",
+      "src": "cases/zm-c4b.webp",
       "alt": "Картка 4, зворот",
       "cap": "1000 грн / міс · Активіст школи · зворот"
      },
      {
-      "src": "img/cases/zm-c5.webp",
+      "src": "cases/zm-c5.webp",
       "alt": "Картка 5, лицьова сторона",
       "cap": "2000 грн / міс · Випускник"
      },
      {
-      "src": "img/cases/zm-c5b.webp",
+      "src": "cases/zm-c5b.webp",
       "alt": "Картка 5, зворот",
       "cap": "2000 грн / міс · Випускник · зворот"
      }
@@ -630,18 +630,18 @@ window.SITE.cases = {
     ],
     "figs": [
      {
-      "src": "img/cases/zm-envelope.webp",
+      "src": "cases/zm-envelope.webp",
       "alt": "Листівка в пакунку",
       "cap": ""
      },
      {
-      "src": "img/cases/zm-post1.webp",
+      "src": "cases/zm-post1.webp",
       "alt": "Листівка, лицьовий бік",
       "cap": "",
       "mh": true
      },
      {
-      "src": "img/cases/zm-post2.webp",
+      "src": "cases/zm-post2.webp",
       "alt": "Листівка, зворот",
       "cap": "",
       "mh": true
@@ -659,27 +659,27 @@ window.SITE.cases = {
     ],
     "figs": [
      {
-      "src": "img/cases/zm-wall-full.webp",
+      "src": "cases/zm-wall-full.webp",
       "alt": "Фотовол «Змінотворців»",
       "cap": "Фотовол."
      },
      {
-      "src": "img/cases/zm-bookmark.webp",
+      "src": "cases/zm-bookmark.webp",
       "alt": "Закладинка з котом",
       "cap": "Закладинка, 61 × 162 мм."
      },
      {
-      "src": "img/cases/zm-stickers.webp",
+      "src": "cases/zm-stickers.webp",
       "alt": "Лист стікерів",
       "cap": "Лист стікерів."
      },
      {
-      "src": "img/cases/zm-tag.webp",
+      "src": "cases/zm-tag.webp",
       "alt": "Бейдж до презентації «Ціннісний тест»",
       "cap": "Бейдж до презентації дослідження «Ціннісний тест»."
      },
      {
-      "src": "img/cases/zm-hoodie.webp",
+      "src": "ases/zm-hoodie.webp",
       "alt": "Худі «Витворяю зміни», спереду й ззаду",
       "cap": "Худі «Витворяю зміни»."
      }
@@ -722,30 +722,30 @@ window.SITE.cases = {
       "mh": true
      },
      {
-      "src": "img/cases/sh-book.webp",
+      "src": "cases/sh-book.webp",
       "alt": "Розворот зошита в руках підлітка",
       "cap": "Розворот «Що являє собою людина?» у роботі."
      },
      {
-      "src": "img/cases/sh-sp1.webp",
+      "src": "cases/sh-sp1.webp",
       "alt": "Розворот зошита",
       "cap": "",
       "mh": true
      },
      {
-      "src": "img/cases/sh-sp2.webp",
+      "src": "cases/sh-sp2.webp",
       "alt": "Розворот зошита з ілюстрацією «Ремонт»",
       "cap": "",
       "mh": true
      },
      {
-      "src": "img/cases/sh-sp3.webp",
+      "src": "cases/sh-sp3.webp",
       "alt": "Розворот зошита про страх",
       "cap": "",
       "mh": true
      },
      {
-      "src": "img/cases/sh-sp4.webp",
+      "src": "cases/sh-sp4.webp",
       "alt": "Розвороти зошита з квіткою",
       "cap": "",
       "mh": true
@@ -760,7 +760,7 @@ window.SITE.cases = {
     ],
     "figs": [
      {
-      "src": "img/cases/sh-emotions.webp",
+      "src": "cases/sh-emotions.webp",
       "alt": "Слова-емоції в кольорових плямах",
       "cap": ""
      }
@@ -786,13 +786,13 @@ window.SITE.cases = {
     "type": "videos",
     "videos": [
      {
-      "src": "img/cases/petcare-laptop.mp4",
-      "poster": "img/cases/petcare-laptop.webp",
+      "src": "cases/petcare-laptop.mp4",
+      "poster": "cases/petcare-laptop.webp",
       "alt": "Сайт Pet Care на ноутбуці"
      },
      {
-      "src": "img/cases/petcare-phone.mp4",
-      "poster": "img/cases/petcare-phone.webp",
+      "src": "cases/petcare-phone.mp4",
+      "poster": "cases/petcare-phone.webp",
       "alt": "Сайт Pet Care на телефоні"
      }
     ]
