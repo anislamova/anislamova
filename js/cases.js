@@ -529,7 +529,7 @@ window.SITE.cases = {
       "cap": ""
      },
      {
-      "src": "ases/vatra-poster-a3.webp",
+      "src": "cases/vatra-poster-a3.webp",
       "alt": "Плакат «Ватра» з QR-кодом",
       "cap": "Плакат із QR-кодом на донат."
      },
