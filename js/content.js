@@ -25,7 +25,7 @@ window.SITE = {
 
   /* «Інше»: проєкти поза топ-5. Порожньо = 4 порожні комірки. Додайте { img:'img/x.webp', title:'...' } у цей масив */
   others: [
-    { slug: 'sites', img: 'img/cases/petcare-laptop.webp', video: 'img/cases/petcare-laptop.mp4', title: 'Лендінги та сайти' },
+    { slug: 'sites', img: 'cases/petcare-laptop.webp', video: 'cases/petcare-laptop.mp4', title: 'Лендінги та сайти' },
     { href: 'https://www.behance.net/3b37e7fc', img: 'img/cases/retouch.webp', title: 'Фото, ретуш, колажування' }
   ],
 
