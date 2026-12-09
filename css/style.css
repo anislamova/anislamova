@@ -547,7 +547,7 @@ a.oc.ext img{object-position:50% 0}
   bottom:calc(100% + 10px);
   width:clamp(120px,14vw,200px);
   aspect-ratio:1;
-  background:url("../img/meme-research.png") center/contain no-repeat;
+  background:url("../img/meme-research.webp") center/contain no-repeat;
   opacity:0;
   transform:translateX(-50%) translateY(14px) scale(.4) rotate(-12deg);
   transform-origin:50% 100%;
