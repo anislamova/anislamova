@@ -537,3 +537,15 @@ a.oc.ext img{object-position:50% 0}
 .tip{position:relative;cursor:help;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:4px;outline-offset:3px}
 .tip-img{position:absolute;left:50%;bottom:calc(100% + 10px);width:100px;height:100px;max-width:none;object-fit:cover;border-radius:14px;border:3px solid var(--card,#fff);box-shadow:0 10px 28px rgba(30,27,22,.28);opacity:0;transform:translate(-50%,6px) scale(.92);transform-origin:50% 100%;pointer-events:none;z-index:5;transition:opacity .2s,transform .25s var(--ease)}
 .tip:hover .tip-img,.tip:focus .tip-img,.tip:focus-visible .tip-img{opacity:1;transform:translate(-50%,0) scale(1)}
+
+/* Зменшує конкретно зображення sh-emotions */
+.cv-fig:has(img[src*="sh-emotions"]),
+.cv-figs:has(img[src*="sh-emotions"]) .cv-fig{
+  max-width: min(100%, 560px); /* зміни 560px на потрібну тобі ширину */
+  margin-inline: auto;
+}
+
+.cv-fig img[src*="sh-emotions"]{
+  width: 100%;
+  height: auto;
+}
