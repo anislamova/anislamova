@@ -534,7 +534,7 @@ a.oc.ext img{object-position:50% 0}
 .nf p{margin:18px auto 28px;font:600 clamp(1.05rem,2vw,1.3rem)/1.4 var(--f);max-width:34ch}
 
 /* ---------- слово з мемом при наведенні ---------- */
-.tip {
+.research {
   position: relative;
   display: inline-block;
   cursor: help;
@@ -544,7 +544,7 @@ a.oc.ext img{object-position:50% 0}
   outline-offset: 3px;
 }
 
-.tip-img {
+.meme-research-img {
   position: absolute;
   left: 50%;
   bottom: calc(100% + 10px);
