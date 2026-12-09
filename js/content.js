@@ -16,7 +16,7 @@ window.SITE = {
   },
 
   projects: [
-    { slug: 'yakaboo',      img: 'cases/dim-festival.webp', color: 'pink',    pos: '50% 40%' },
+    { slug: 'yakaboo',      img: 'cases/festival.webp', color: 'pink',    pos: '50% 40%' },
     { slug: 'capulus',      img: 'img/p2.webp', color: 'green',   pos: '50% 50%' },
     { slug: 'festival',     img: 'img/p3.webp', color: 'cream',   pos: '50% 50%' },
     { slug: 'zminotvortsi', img: 'img/p4.webp', color: 'pink', pos: '50% 50%' },
