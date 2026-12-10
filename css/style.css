@@ -533,31 +533,21 @@ a.oc.ext img{object-position:50% 0}
 .nf .nf-n{font:800 clamp(6rem,26vw,16rem)/.85 var(--f);letter-spacing:-.06em}
 .nf p{margin:18px auto 28px;font:600 clamp(1.05rem,2vw,1.3rem)/1.4 var(--f);max-width:34ch}
 
-/* слово research + мем при наведенні */
-.research{
-  position:relative;
-  display:inline-block;
-  cursor:help;
-  border-bottom:2px dotted currentColor;
-}
+/* слово research + мем */
+.research{position:relative;display:inline-block;cursor:pointer;border-bottom:2px dotted currentColor;-webkit-tap-highlight-color:transparent}
 .research::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  bottom:calc(100% + 10px);
-  width:clamp(120px,14vw,200px);
-  aspect-ratio:1;
-  background:url("../img/meme-research.webp") center/contain no-repeat;
-  opacity:0;
-  transform:translateX(-50%) translateY(14px) scale(.4) rotate(-12deg);
+  content:"";position:absolute;left:50%;bottom:calc(100% + 10px);
+  width:clamp(120px,14vw,200px);aspect-ratio:1;
+  background:url("../img/meme-research.png") center/contain no-repeat;
+  opacity:0;pointer-events:none;z-index:60;
+  transform:translateX(calc(-50% + var(--dx,0px))) translateY(14px) scale(.4) rotate(-12deg);
   transform-origin:50% 100%;
-  transition:opacity .25s ease, transform .45s cubic-bezier(.34,1.56,.64,1);
-  pointer-events:none;
-  z-index:50;
+  transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1);
 }
-.research:hover::after,
-.research:focus::after,
-.research.on::after{
-  opacity:1;
-  transform:translateX(-50%) translateY(0) scale(1) rotate(0deg);
+.research.dn::after{bottom:auto;top:calc(100% + 10px);transform-origin:50% 0;transform:translateX(calc(-50% + var(--dx,0px))) translateY(-14px) scale(.4) rotate(12deg)}
+.research.on::after{opacity:1;transform:translateX(calc(-50% + var(--dx,0px))) translateY(0) scale(1) rotate(0deg)}
+/* hover — тільки там, де є справжня миша: на телефоні він «залипає» після тапу */
+@media (hover:hover) and (pointer:fine){
+  .research:hover::after,.research:focus-visible::after{opacity:1;transform:translateX(calc(-50% + var(--dx,0px))) translateY(0) scale(1) rotate(0deg)}
 }
+@media (max-width:760px){.research::after{width:clamp(110px,38vw,170px)}}
