@@ -404,30 +404,57 @@
   window.__site = { goProject: goProject, state: function () { return { ca: ca, idx: curIdx, sceneP: scProg.p, st: hasST }; } };
 })();
 
-/* обгортає кожне слово research у span.research */
+/* research → мем. Працює і з мишкою (наведення), і на телефоні (тап) */
 (function () {
-  var re = /\b(research)\b/gi;
+  var re = /\b(research)\b/gi, canHover = matchMedia('(hover:hover) and (pointer:fine)').matches, timer = null;
+
+  /* ставить мем у видиме місце: не виходить за краї екрана, а біля верху показується під словом */
+  function place(sp) {
+    var r = sp.getBoundingClientRect(), cs = getComputedStyle(sp, '::after'),
+        w = parseFloat(cs.width) || 160, vw = document.documentElement.clientWidth, pad = 10,
+        cx = r.left + r.width / 2, dx = 0;
+    if (cx - w / 2 < pad) dx = pad - (cx - w / 2);
+    else if (cx + w / 2 > vw - pad) dx = (vw - pad) - (cx + w / 2);
+    sp.style.setProperty('--dx', dx.toFixed(0) + 'px');
+    sp.classList.toggle('dn', r.top < w + 90); /* мало місця зверху (меню) → мем під словом */
+  }
+  function closeAll(except) {
+    document.querySelectorAll('.research.on').forEach(function (e) { if (e !== except) e.classList.remove('on'); });
+  }
+  function toggle(sp) {
+    var open = !sp.classList.contains('on');
+    closeAll(sp);
+    if (open) { place(sp); sp.classList.add('on'); clearTimeout(timer); timer = setTimeout(function () { sp.classList.remove('on'); }, 3500); }
+    else sp.classList.remove('on');
+  }
+
   function wrap(root) {
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
     while ((n = w.nextNode())) {
-      if (re.test(n.nodeValue) && !n.parentNode.closest('script,style,.research')) list.push(n);
       re.lastIndex = 0;
+      if (re.test(n.nodeValue) && !n.parentNode.closest('script,style,.research')) list.push(n);
     }
     list.forEach(function (t) {
       var f = document.createDocumentFragment(), s = t.nodeValue, last = 0, m;
       re.lastIndex = 0;
       while ((m = re.exec(s))) {
         f.appendChild(document.createTextNode(s.slice(last, m.index)));
-        var sp = document.createElement('span'); sp.className = 'research'; sp.tabIndex = 0; sp.textContent = m[0];
-        sp.addEventListener('click', function () { this.classList.toggle('on'); }); /* на телефоні: тап */
-        f.appendChild(sp); last = m.index + m[0].length;
+        var sp = document.createElement('span');
+        sp.className = 'research'; sp.tabIndex = 0; sp.setAttribute('role', 'button'); sp.textContent = m[0];
+        sp.addEventListener('click', function (e) { e.stopPropagation(); toggle(this); });
+        sp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(this); } });
+        if (canHover) sp.addEventListener('mouseenter', function () { place(this); });
+        f.appendChild(sp);
+        last = m.index + m[0].length;
       }
       f.appendChild(document.createTextNode(s.slice(last)));
       t.parentNode.replaceChild(f, t);
     });
   }
-  window.addEventListener('load', function () { wrap(document.body); });
-  new MutationObserver(function (ms) { /* тексти кейсів з'являються після відкриття, тому стежимо за змінами */
+  document.addEventListener('click', function () { closeAll(); });
+  addEventListener('scroll', function () { closeAll(); }, { passive: true });
+  wrap(document.body);
+  new MutationObserver(function (ms) {
     ms.forEach(function (m) { m.addedNodes.forEach(function (x) { if (x.nodeType === 1) wrap(x); }); });
   }).observe(document.body, { childList: true, subtree: true });
 })();
