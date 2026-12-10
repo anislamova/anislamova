@@ -426,7 +426,6 @@
 
 /* research → мем. Працює і з мишкою (наведення), і на телефоні (тап) */
 (function () {
-  if (window.__researchInit) return; window.__researchInit = 1;
   var re = /\b(research)\b/gi, canHover = matchMedia('(hover:hover) and (pointer:fine)').matches, timer = null, openY = 0, lastT = 0;
 
   /* ставить мем у видиме місце: не виходить за краї екрана, а біля верху показується під словом */
