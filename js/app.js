@@ -406,7 +406,7 @@
 
 /* research → мем. Працює і з мишкою (наведення), і на телефоні (тап) */
 (function () {
-  var re = /\b(research)\b/gi, canHover = matchMedia('(hover:hover) and (pointer:fine)').matches, timer = null;
+  var re = /\b(research)\b/gi, canHover = matchMedia('(hover:hover) and (pointer:fine)').matches, timer = null, openY = 0, lastT = 0;
 
   /* ставить мем у видиме місце: не виходить за краї екрана, а біля верху показується під словом */
   function place(sp) {
@@ -422,9 +422,10 @@
     document.querySelectorAll('.research.on').forEach(function (e) { if (e !== except) e.classList.remove('on'); });
   }
   function toggle(sp) {
+    var now = Date.now(); if (now - lastT < 350) return; lastT = now; /* захист від подвійного спрацювання тапу */
     var open = !sp.classList.contains('on');
     closeAll(sp);
-    if (open) { place(sp); sp.classList.add('on'); clearTimeout(timer); timer = setTimeout(function () { sp.classList.remove('on'); }, 3500); }
+    if (open) { openY = window.pageYOffset; place(sp); sp.classList.add('on'); clearTimeout(timer); timer = setTimeout(function () { sp.classList.remove('on'); }, 4000); }
     else sp.classList.remove('on');
   }
 
@@ -452,9 +453,16 @@
     });
   }
   document.addEventListener('click', function () { closeAll(); });
-  addEventListener('scroll', function () { closeAll(); }, { passive: true });
+  addEventListener('scroll', function () { if (Math.abs(window.pageYOffset - openY) > 80) closeAll(); }, { passive: true });
   wrap(document.body);
   new MutationObserver(function (ms) {
-    ms.forEach(function (m) { m.addedNodes.forEach(function (x) { if (x.nodeType === 1) wrap(x); }); });
+    ms.forEach(function (m) {
+      m.addedNodes.forEach(function (x) {
+        if (x.nodeType === 1) wrap(x);
+        else if (x.nodeType === 3 && m.target.nodeType === 1 && !m.target.closest('.research')) wrap(m.target);
+      });
+    });
   }).observe(document.body, { childList: true, subtree: true });
 })();
+
+  
