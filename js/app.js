@@ -221,9 +221,29 @@
   }
   function goProject(i) {
     i = clamp(i, 0, N - 1);
-    var top = works.getBoundingClientRect().top + scrollY, y = top + (i / (N - 1)) * (works.offsetHeight - innerHeight);
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    window.scrollTo({ top: cardY(i), behavior: 'smooth' });
   }
+  /* положення скролу, на якому картка i стоїть рівно по центру (узгоджено з renderWorks: пауза 10% на початку й в кінці) */
+  function cardY(i) {
+    var top = works.getBoundingClientRect().top + scrollY;
+    return top + (.1 + .8 * i / (N - 1)) * (works.offsetHeight - innerHeight);
+  }
+  /* «магніт»: коли скрол зупинився між картками, акуратно доїжджаємо до найближчої, щоб картка не лишалась розмитою */
+  var snapT = null, touching = false;
+  addEventListener('touchstart', function () { touching = true; clearTimeout(snapT); }, { passive: true });
+  addEventListener('touchend', function () { touching = false; armSnap(); }, { passive: true });
+  addEventListener('touchcancel', function () { touching = false; armSnap(); }, { passive: true });
+  function armSnap() {
+    clearTimeout(snapT);
+    snapT = setTimeout(function () {
+      if (touching || document.body.classList.contains('case-open')) return;
+      var r = works.getBoundingClientRect(), range = works.offsetHeight - innerHeight; if (range <= 0) return;
+      var pr = -r.top / range; if (pr < .1 || pr > .9) return; /* поза «між картками» не чіпаємо */
+      var i = clamp(Math.round((pr - .1) / .8 * (N - 1)), 0, N - 1), y = cardY(i);
+      if (Math.abs(y - scrollY) > 3) window.scrollTo({ top: y, behavior: 'smooth' });
+    }, 220);
+  }
+  addEventListener('scroll', armSnap, { passive: true });
   $('#wPrev').addEventListener('click', function () { goProject(curIdx - 1); });
   $('#wNext').addEventListener('click', function () { goProject(curIdx + 1); });
   
@@ -406,6 +426,7 @@
 
 /* research → мем. Працює і з мишкою (наведення), і на телефоні (тап) */
 (function () {
+  if (window.__researchInit) return; window.__researchInit = 1;
   var re = /\b(research)\b/gi, canHover = matchMedia('(hover:hover) and (pointer:fine)').matches, timer = null, openY = 0, lastT = 0;
 
   /* ставить мем у видиме місце: не виходить за краї екрана, а біля верху показується під словом */
@@ -464,5 +485,3 @@
     });
   }).observe(document.body, { childList: true, subtree: true });
 })();
-
-  
