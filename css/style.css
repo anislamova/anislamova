@@ -533,21 +533,65 @@ a.oc.ext img{object-position:50% 0}
 .nf .nf-n{font:800 clamp(6rem,26vw,16rem)/.85 var(--f);letter-spacing:-.06em}
 .nf p{margin:18px auto 28px;font:600 clamp(1.05rem,2vw,1.3rem)/1.4 var(--f);max-width:34ch}
 
-/* слово research + мем */
-.research{position:relative;display:inline-block;cursor:pointer;border-bottom:2px dotted currentColor;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.research::after{
-  content:"";position:absolute;left:50%;bottom:calc(100% + 10px);
-  width:clamp(120px,14vw,200px);aspect-ratio:1;
-  background:url("../img/meme-research.png") center/contain no-repeat;
-  opacity:0;pointer-events:none;z-index:60;
-  transform:translateX(calc(-50% + var(--dx,0px))) translateY(14px) scale(.4) rotate(-12deg);
-  transform-origin:50% 100%;
-  transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1);
-}
-.research.dn::after{bottom:auto;top:calc(100% + 10px);transform-origin:50% 0;transform:translateX(calc(-50% + var(--dx,0px))) translateY(-14px) scale(.4) rotate(12deg)}
-.research.on::after{opacity:1;transform:translateX(calc(-50% + var(--dx,0px))) translateY(0) scale(1) rotate(0deg)}
-/* hover — тільки там, де є справжня миша: на телефоні він «залипає» після тапу */
-@media (hover:hover) and (pointer:fine){
-  .research:hover::after,.research:focus-visible::after{opacity:1;transform:translateX(calc(-50% + var(--dx,0px))) translateY(0) scale(1) rotate(0deg)}
-}
-@media (max-width:760px){.research::after{width:clamp(110px,38vw,170px)}}
+/* research → мем. Працює і з мишкою (наведення), і на телефоні (тап) */
+(function () {
+  if (window.__researchInit) return; window.__researchInit = 1;
+  var re = /\b(research)\b/gi, canHover = matchMedia('(hover:hover) and (pointer:fine)').matches, timer = null, openY = 0, lastT = 0;
+
+  /* ставить мем у видиме місце: не виходить за краї екрана, а біля верху показується під словом */
+  function place(sp) {
+    var r = sp.getBoundingClientRect(), cs = getComputedStyle(sp, '::after'),
+        w = parseFloat(cs.width) || 160, vw = document.documentElement.clientWidth, pad = 10,
+        cx = r.left + r.width / 2, dx = 0;
+    if (cx - w / 2 < pad) dx = pad - (cx - w / 2);
+    else if (cx + w / 2 > vw - pad) dx = (vw - pad) - (cx + w / 2);
+    sp.style.setProperty('--dx', dx.toFixed(0) + 'px');
+    sp.classList.toggle('dn', r.top < w + 90); /* мало місця зверху (меню) → мем під словом */
+  }
+  function closeAll(except) {
+    document.querySelectorAll('.research.on').forEach(function (e) { if (e !== except) e.classList.remove('on'); });
+  }
+  function toggle(sp) {
+    var now = Date.now(); if (now - lastT < 350) return; lastT = now; /* захист від подвійного спрацювання тапу */
+    var open = !sp.classList.contains('on');
+    closeAll(sp);
+    if (open) { openY = window.pageYOffset; place(sp); sp.classList.add('on'); clearTimeout(timer); timer = setTimeout(function () { sp.classList.remove('on'); }, 4000); }
+    else sp.classList.remove('on');
+  }
+
+  function wrap(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) {
+      re.lastIndex = 0;
+      if (re.test(n.nodeValue) && !n.parentNode.closest('script,style,.research')) list.push(n);
+    }
+    list.forEach(function (t) {
+      var f = document.createDocumentFragment(), s = t.nodeValue, last = 0, m;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        f.appendChild(document.createTextNode(s.slice(last, m.index)));
+        var sp = document.createElement('span');
+        sp.className = 'research'; sp.tabIndex = 0; sp.setAttribute('role', 'button'); sp.textContent = m[0];
+        sp.addEventListener('click', function (e) { e.stopPropagation(); toggle(this); });
+        sp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(this); } });
+        if (canHover) sp.addEventListener('mouseenter', function () { place(this); });
+        f.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      f.appendChild(document.createTextNode(s.slice(last)));
+      t.parentNode.replaceChild(f, t);
+    });
+  }
+  document.addEventListener('click', function () { closeAll(); });
+  addEventListener('scroll', function () { if (Math.abs(window.pageYOffset - openY) > 80) closeAll(); }, { passive: true });
+  wrap(document.body);
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      m.addedNodes.forEach(function (x) {
+        if (x.nodeType === 1) wrap(x);
+        else if (x.nodeType === 3 && m.target.nodeType === 1 && !m.target.closest('.research')) wrap(m.target);
+      });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+
