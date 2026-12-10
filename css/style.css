@@ -534,7 +534,7 @@ a.oc.ext img{object-position:50% 0}
 .nf p{margin:18px auto 28px;font:600 clamp(1.05rem,2vw,1.3rem)/1.4 var(--f);max-width:34ch}
 
 /* слово research + мем */
-.research{position:relative;display:inline-block;cursor:pointer;border-bottom:2px dotted currentColor;-webkit-tap-highlight-color:transparent}
+.research{position:relative;display:inline-block;cursor:pointer;border-bottom:2px dotted currentColor;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .research::after{
   content:"";position:absolute;left:50%;bottom:calc(100% + 10px);
   width:clamp(120px,14vw,200px);aspect-ratio:1;
