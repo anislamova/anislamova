@@ -426,6 +426,9 @@
 
 /* research → мем. Працює і з мишкою (наведення), і на телефоні (тап) */
 (function () {
+  if (window.__researchInit) return; window.__researchInit = 1;
+  /* стилі вбудовано сюди, щоб не залежати від style.css; картинка: img/meme-research.png */
+  (function () { var s = document.createElement('style'); s.textContent = '.rsch{position:relative;display:inline-block;cursor:pointer;border-bottom:2px dotted currentColor;-webkit-tap-highlight-color:transparent;touch-action:manipulation}\n.rsch::after{content:"";position:absolute;left:50%;bottom:calc(100% + 10px);width:clamp(120px,14vw,200px);aspect-ratio:1;background:url("__IMG__") center/contain no-repeat;opacity:0;pointer-events:none;z-index:60;transform:translateX(calc(-50% + var(--dx,0px))) translateY(14px) scale(.4) rotate(-12deg);transform-origin:50% 100%;transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}\n.rsch.dn::after{bottom:auto;top:calc(100% + 10px);transform-origin:50% 0;transform:translateX(calc(-50% + var(--dx,0px))) translateY(-14px) scale(.4) rotate(12deg)}\n.rsch.on::after{opacity:1;transform:translateX(calc(-50% + var(--dx,0px))) translateY(0) scale(1) rotate(0deg)}\n@media (hover:hover) and (pointer:fine){.rsch:hover::after,.rsch:focus-visible::after{opacity:1;transform:translateX(calc(-50% + var(--dx,0px))) translateY(0) scale(1) rotate(0deg)}}\n@media (max-width:760px){.rsch::after{width:clamp(110px,38vw,170px)}}'.replace('__IMG__', new URL('img/meme-research.png', document.baseURI).href); document.head.appendChild(s); })();
   var re = /\b(research)\b/gi, canHover = matchMedia('(hover:hover) and (pointer:fine)').matches, timer = null, openY = 0, lastT = 0;
 
   /* ставить мем у видиме місце: не виходить за краї екрана, а біля верху показується під словом */
@@ -439,7 +442,7 @@
     sp.classList.toggle('dn', r.top < w + 90); /* мало місця зверху (меню) → мем під словом */
   }
   function closeAll(except) {
-    document.querySelectorAll('.research.on').forEach(function (e) { if (e !== except) e.classList.remove('on'); });
+    document.querySelectorAll('.rsch.on').forEach(function (e) { if (e !== except) e.classList.remove('on'); });
   }
   function toggle(sp) {
     var now = Date.now(); if (now - lastT < 350) return; lastT = now; /* захист від подвійного спрацювання тапу */
@@ -453,7 +456,7 @@
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
     while ((n = w.nextNode())) {
       re.lastIndex = 0;
-      if (re.test(n.nodeValue) && !n.parentNode.closest('script,style,.research')) list.push(n);
+      if (re.test(n.nodeValue) && !n.parentNode.closest('script,style,.rsch')) list.push(n);
     }
     list.forEach(function (t) {
       var f = document.createDocumentFragment(), s = t.nodeValue, last = 0, m;
@@ -461,7 +464,7 @@
       while ((m = re.exec(s))) {
         f.appendChild(document.createTextNode(s.slice(last, m.index)));
         var sp = document.createElement('span');
-        sp.className = 'research'; sp.tabIndex = 0; sp.setAttribute('role', 'button'); sp.textContent = m[0];
+        sp.className = 'rsch'; sp.tabIndex = 0; sp.setAttribute('role', 'button'); sp.textContent = m[0];
         sp.addEventListener('click', function (e) { e.stopPropagation(); toggle(this); });
         sp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(this); } });
         if (canHover) sp.addEventListener('mouseenter', function () { place(this); });
@@ -474,12 +477,12 @@
   }
   document.addEventListener('click', function () { closeAll(); });
   addEventListener('scroll', function () { if (Math.abs(window.pageYOffset - openY) > 80) closeAll(); }, { passive: true });
-  wrap(document.body);
+  wrap(document.body); window.__researchCount = document.querySelectorAll('.rsch').length;
   new MutationObserver(function (ms) {
     ms.forEach(function (m) {
       m.addedNodes.forEach(function (x) {
         if (x.nodeType === 1) wrap(x);
-        else if (x.nodeType === 3 && m.target.nodeType === 1 && !m.target.closest('.research')) wrap(m.target);
+        else if (x.nodeType === 3 && m.target.nodeType === 1 && !m.target.closest('.rsch')) wrap(m.target);
       });
     });
   }).observe(document.body, { childList: true, subtree: true });
