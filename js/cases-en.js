@@ -209,5 +209,5 @@ window.SITE_EN = {
 "Відкрити сайт": "Open the website",
 "Лендінги та сайти": "Landing pages & websites",
 "Фото, ретуш, колажування": "Photo, retouching, collage",
-"Yakaboo: банери і SMM": "Yakaboo: banners & SMM"
+"Банери, SMM-проєкти": "Banners & SMM"
 };
