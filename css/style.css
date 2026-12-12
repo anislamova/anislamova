@@ -423,6 +423,8 @@ body.case-open #top,body.case-open .photo{display:none}
   .cv-steps>div:nth-child(1){top:84px;z-index:1}.cv-steps>div:nth-child(2){top:96px;z-index:2}.cv-steps>div:nth-child(3){top:108px;z-index:3}.cv-steps>div:nth-child(4){top:120px;z-index:4}
   .cv-figs.eq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
   .cv-figs.eq .cv-fig{display:flex}.cv-figs.eq .cv-fig img{height:100%;aspect-ratio:4/5;object-fit:cover}
+   /* мобільний стек карток: запас скролу під останньою карткою, щоб увесь стек виїжджав разом з нею */
+@media (max-width:760px){ .cv-steps::after{content:"";display:block;height:var(--stP,0px)} }
   /* стікери: колаж із 4 кіл */
   .cv-stk{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,260px);margin:4px auto 0}
   .cv-stk .cv-fig{aspect-ratio:1;border-radius:50%;background:var(--card);display:grid;place-items:center;overflow:hidden;padding:15%}
