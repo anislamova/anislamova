@@ -321,8 +321,21 @@
       '</div></section>';
   }
   var showEl = null, showCur = null, countDone = {};
+  /* мобільний «наїзд» карток: щоб ранні картки не виїжджали раніше за останню, додаємо під стеком запас скролу.
+     Рахуємо з реальної висоти карток (залежить від мови й ширини екрана) */
+  function stackFix() {
+    $$('.cv-steps', caseView).forEach(function (st) {
+      var cs = $$(':scope > div', st);
+      st.style.removeProperty('--stP');
+      if (cs.length < 2 || getComputedStyle(cs[0]).position !== 'sticky') return;
+      var n = cs.length, last = cs[n - 1], tl = parseFloat(getComputedStyle(last).top) || 0, hl = last.offsetHeight, need = 0;
+      for (var i = 0; i < n - 1; i++) { need = Math.max(need, (parseFloat(getComputedStyle(cs[i]).top) || 0) + cs[i].offsetHeight - tl - hl); }
+      if (need > 0) st.style.setProperty('--stP', Math.ceil(need) + 'px');
+    });
+  }
+  addEventListener('resize', function () { if (inCase) stackFix(); });
   function postCase(slug) {
-    showEl = caseView.querySelector('.cv-show'); showCur = null;
+    showEl = caseView.querySelector('.cv-show'); showCur = null; stackFix();
     $$('.cv-vid', caseView).forEach(function (v) { v.muted = true; v.play().catch(function () {}); });
     var cn = caseView.querySelector('[data-count]');
     if (cn) {
