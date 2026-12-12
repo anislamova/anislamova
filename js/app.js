@@ -154,7 +154,7 @@
   function imgJob(src) { return new Promise(function (res) { var i = new Image(); i.onload = i.onerror = res; i.src = src; }); }
   ['img/cat1.webp', 'img/cat2.webp', 'img/arrow.webp', 'img/me.webp'].forEach(function (u) { job(imgJob(u)); });
   if (document.fonts && document.fonts.load) {
-    job(Promise.race([Promise.all([document.fonts.load('italic 500 1em "Playfair Display"', 'Designer'), document.fonts.load('italic 500 1em "Playfair Display"', 'Мої')]), new Promise(function (r) { setTimeout(r, 3500); })]));
+    job(Promise.race([Promise.all([document.fonts.load('italic 500 1em "Playfair Display"', 'Designer'), document.fonts.load('italic 500 1em "Playfair Display"', 'Мої'), document.fonts.load('500 1em "Playfair Display"', 'Figma'), document.fonts.load('500 1em "Playfair Display"', 'працювати')]), new Promise(function (r) { setTimeout(r, 3500); })]));
   }
   function setPct(p) { ldBar.style.width = p + '%'; ldPct.textContent = Math.round(p) + '%'; }
   function finish() {
