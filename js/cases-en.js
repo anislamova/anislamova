@@ -208,5 +208,6 @@ window.SITE_EN = {
 "Сайт Pet Care на телефоні": "Pet Care website on a phone",
 "Відкрити сайт": "Open the website",
 "Лендінги та сайти": "Landing pages & websites",
-"Фото, ретуш, колажування": "Photo, retouching, collage"
+"Фото, ретуш, колажування": "Photo, retouching, collage",
+"Yakaboo: банери і SMM": "Yakaboo: banners & SMM"
 };
