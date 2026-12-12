@@ -424,7 +424,6 @@ body.case-open #top,body.case-open .photo{display:none}
   .cv-figs.eq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
   .cv-figs.eq .cv-fig{display:flex}.cv-figs.eq .cv-fig img{height:100%;aspect-ratio:4/5;object-fit:cover}
   .cv-steps::after{content:"";display:block;height:var(--stP,0px)}
-}
 
   /* стікери: колаж із 4 кіл */
   .cv-stk{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,260px);margin:4px auto 0}
