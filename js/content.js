@@ -27,7 +27,7 @@ window.SITE = {
   others: [
     { slug: 'sites', img: 'cases/petcare-laptop.webp', video: 'cases/petcare-laptop.mp4', title: 'Лендінги та сайти' },
     { href: 'https://www.behance.net/3b37e7fc', img: 'cases/retouch.webp', title: 'Фото, ретуш, колажування' },
-    { href: 'https://readymag.website/4635031', img: 'img/yakaboo-readymag.webp', title: 'Yakaboo: банери і SMM' }
+    { href: 'https://readymag.website/4635031', img: 'img/yakaboo-readymag.webp', title: 'Банери, SMM-проєкти' }
   ],
 
   ua: {
