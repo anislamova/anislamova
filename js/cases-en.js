@@ -209,5 +209,11 @@ window.SITE_EN = {
 "Відкрити сайт": "Open the website",
 "Лендінги та сайти": "Landing pages & websites",
 "Фото, ретуш, колажування": "Photo, retouching, collage",
-"Банери, SMM-проєкти": "Banners & SMM"
+"Обкладинка зошита «Все починається з тебе», помаранчева": "Workbook cover “It all starts with you”, orange",
+"Обкладинка зошита «Все починається з тебе», рожева": "Workbook cover “It all starts with you”, pink",
+"Обкладинка зошита «Все починається з тебе», зелена": "Workbook cover “It all starts with you”, green",
+"Розворот зошита: вступ і сторінка про саморефлексію та відповідальність": "Workbook spread: the intro and a page about self-reflection and responsibility",
+"Розворот зошита: вступ і сторінка про саморефлексію та відповідальність.": "Workbook spread: the intro and a page about self-reflection and responsibility.",
+"Стікери-емоції: слова в кольорових плямах": "Emotion stickers: words in coloured blobs",
+"Стікери-емоції: слова, підкреслені кольоровими плямами. З ними підлітки вчаться називати те, що відчувають.": "Emotion stickers: words underlined with coloured blobs. With them teens learn to name what they feel."
 };
