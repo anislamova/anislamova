@@ -556,3 +556,12 @@ a.oc.ext img{object-position:50% 0}
 @media (max-width:760px){
   .cv-steps::after{content:"";display:block;height:var(--stP,0px)}
 }
+/* Шанс на зміни: комірки однакового розміру (блок з "fix": true у cases.js) */
+.cv-figs.fx{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.cv-figs.fx .cv-fig{flex:0 0 calc((100% - 2 * clamp(12px,1.8vw,22px)) / 3);min-width:0}
+.cv-figs.fx .cv-fig img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.cv-figs.fx .cv-fig.ct img{object-fit:contain}
+@media (max-width:760px){
+  .cv-figs.fx{gap:10px}
+  .cv-figs.fx .cv-fig{flex-basis:calc((100% - 10px) / 2)}
+}
