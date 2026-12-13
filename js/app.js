@@ -350,12 +350,31 @@
       if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: .5 }); io.observe(cn); } else { cn.textContent = to; countDone[slug] = 1; }
     }
   }
+  /* телефон: «магніт» для книг у Yakaboo Publishing. Коли скрол зупинився між книгами, доїжджаємо до найближчої, щоб вона стала в фокус */
+  var showSnapT = null;
+  function armShowSnap() {
+    clearTimeout(showSnapT);
+    showSnapT = setTimeout(function () {
+      if (!MQM.matches || !inCase || touching || !showEl || !showEl.isConnected) return;
+      var n = +showEl.getAttribute('data-n'), r = showEl.getBoundingClientRect(), range = r.height - innerHeight; if (range <= 0 || n < 2) return;
+      var p = clamp(-r.top / range, 0, 1), t = -.9 + clamp(p / .94, 0, 1) * (n - 1 + .9);
+      if (t < 0 || t > n - 1) return; /* поза списком книг не чіпаємо, щоб можна було вийти зі секції */
+      var i = clamp(Math.round(t), 0, n - 1), y = scrollY + r.top + ((i + .9) / (n - 1 + .9)) * .94 * range;
+      if (Math.abs(y - scrollY) > 3) window.scrollTo({ top: y, behavior: 'smooth' });
+    }, 170);
+  }
+  addEventListener('scroll', function () { if (inCase) armShowSnap(); }, { passive: true });
+  addEventListener('touchend', function () { if (inCase) armShowSnap(); }, { passive: true });
+  addEventListener('touchcancel', function () { if (inCase) armShowSnap(); }, { passive: true });
   function renderShow(dt) {
     var el = showEl; if (!el || !el.isConnected) return;
     var vh = innerHeight, r = el.getBoundingClientRect(), n = +el.getAttribute('data-n');
     if (r.bottom < -50 || r.top > vh + 50) return;
     var p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1), target = -.9 + clamp(p / .94, 0, 1) * (n - 1 + .9);
-    showCur = showCur === null ? target : showCur + (target - showCur) * Math.min(1, dt * 7); var cur = showCur;
+    if (showCur === null) showCur = target;
+    else if (MQM.matches) { var stp = (target - showCur) * Math.min(1, dt * 5), mx = 2.2 * dt; showCur += clamp(stp, -mx, mx); } /* телефон: плавніше й з обмеженою швидкістю, щоб при швидкому скролі книги не «пролітали» */
+    else showCur += (target - showCur) * Math.min(1, dt * 7);
+    var cur = showCur;
     var cs = el.querySelectorAll('.cv-sc'), ls = el.querySelectorAll('.cv-sl'), rs = el.querySelectorAll('.cv-sr');
     for (var i = 0; i < n; i++) {
       var d = i - cur, ad = Math.abs(d), o = clamp(1 - ad * 1.25, 0, 1), vis = o > .003;
