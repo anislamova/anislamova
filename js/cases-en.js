@@ -234,5 +234,17 @@ window.SITE_EN = {
 "Референс луку": "Look reference",
 "Референс": "Reference",
 "AI-модель у луці, у повний зріст": "AI model in the look, full length",
-"AI-модель у луці, поза навпочіпки": "AI model in the look, crouching pose"
+"AI-модель у луці, поза навпочіпки": "AI model in the look, crouching pose",
+"Лук 1": "Look 1",
+"Лук 2": "Look 2",
+"Образ із бордовим жакетом, білим корсетним топом, шортами в ялинку та замшевими ковбойками.": "A look with a burgundy blazer, a white corset top, herringbone shorts and suede cowboy boots.",
+"Бордовий жакет, референс": "Burgundy blazer, reference",
+"Шорти в ялинку, референс": "Herringbone shorts, reference",
+"Замшеві ковбойки, референс": "Suede cowboy boots, reference",
+"Жакет: the COAT by Katya Silchenko": "Blazer: the COAT by Katya Silchenko",
+"Шорти: Better me": "Shorts: Better me",
+"Ковбойки: Качоровська": "Cowboy boots: Kachorovska",
+"AI-модель у луці, дзеркальне селфі": "AI model in the look, mirror selfie",
+"AI-модель у луці, кав’ярня": "AI model in the look, at a café",
+"AI-модель у луці, взуває ковбойки": "AI model in the look, putting on the boots"
 };
