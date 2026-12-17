@@ -23,7 +23,7 @@ window.SITE = {
     { slug: 'shans',        img: 'img/sh1.webp', imgs: ['img/sh1.webp', 'img/sh2.webp', 'img/sh3.webp', 'img/sh4.webp'], color: 'green', pos: '50% 50%' }
   ],
 
-  /* «Інше»: проєкти поза топ-5. Порожньо = 4 порожні комірки. Додайте { img:'img/x.webp', title:'...' } у цей масив */
+  /* Нижня сітка в блоці «Проєкти»: додаткові проєкти. Порожньо = 4 порожні комірки. Додайте { img:'img/x.webp', title:'...' } у цей масив */
   others: [
     { slug: 'sites', img: 'cases/petcare-laptop.webp', video: 'cases/petcare-laptop.mp4', title: 'Лендінги та сайти' },
     { slug: 'aishoot', img: 'cases/ai-cover.webp', title: 'AI-фотосесії' },
@@ -67,7 +67,7 @@ window.SITE = {
     },
     other: { title: 'Інше' },
     works: {
-      title: 'Топ-5 проєктів', back: 'Усі проєкти', open: 'Відкрити кейс', soon: 'Сторінки кейсів з’являться на наступному етапі.',
+      title: 'Проєкти', back: 'Усі проєкти', open: 'Відкрити кейс', soon: 'Сторінки кейсів з’являться на наступному етапі.',
       prev: 'Попередній проєкт', next: 'Наступний проєкт'
     },
     projects: [
@@ -133,7 +133,7 @@ window.SITE = {
     },
     other: { title: 'Other' },
     works: {
-      title: 'Top 5 projects', back: 'All projects', open: 'Open case study', soon: 'Case study pages will appear in the next stage.',
+      title: 'Projects', back: 'All projects', open: 'Open case study', soon: 'Case study pages will appear in the next stage.',
       prev: 'Previous project', next: 'Next project'
     },
     projects: [
