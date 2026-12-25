@@ -246,5 +246,14 @@ window.SITE_EN = {
 "Ковбойки: Качоровська": "Cowboy boots: Kachorovska",
 "AI-модель у луці, дзеркальне селфі": "AI model in the look, mirror selfie",
 "AI-модель у луці, кав’ярня": "AI model in the look, at a café",
-"AI-модель у луці, взуває ковбойки": "AI model in the look, putting on the boots"
+"AI-модель у луці, взуває ковбойки": "AI model in the look, putting on the boots",
+"Лук 3": "Look 3",
+"Образ за референсом: червоний светр із високим коміром, бордова спідниця під крокодилову шкіру та чорні чоботи на низькому підборі.": "A look built from a reference: a red turtleneck sweater, a burgundy croc-effect skirt and black kitten-heel boots.",
+"Референс луку: светр, спідниця й чоботи": "Look reference: sweater, skirt and boots",
+"AI-модель у луці, крок на дерев’яний пуф": "AI model in the look, stepping onto a wooden stool",
+"AI-модель у луці, у ході": "AI model in the look, walking",
+"AI-модель у червоному светрі, портрет": "AI model in the red sweater, portrait",
+"Бордова спідниця, деталь": "Burgundy skirt, detail",
+"Чорні чоботи на дерев’яному пуфі, деталь": "Black boots on a wooden stool, detail",
+"Деталь": "Detail"
 };
