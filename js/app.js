@@ -28,7 +28,6 @@
   var MQM = matchMedia('(max-width:760px)'), curIdx = 0;
   function applyLang() {
     root.lang = lang;
-    $$('#othGrid b[data-ot]').forEach(function (n) { n.textContent = tr(n.getAttribute('data-ot')); });
     $$('[data-t]').forEach(function (n) {
       var tp = n.getAttribute('data-t'), v = get(tp); if (typeof v !== 'string') return;
       if (MQM.matches) { var vm = get(tp + 'M'); if (typeof vm === 'string' && vm) v = vm; } /* мобільний варіант тексту: ключ + «M» */
@@ -93,25 +92,16 @@
       list.slice(1).forEach(function (u) { var m = im.appendChild(el('img', 'off')); m.src = u; m.loading = 'lazy'; m.decoding = 'async'; m.style.objectPosition = p.pos; m.alt = ''; extra.push(m); });
       var k = 0; setInterval(function () { if (document.hidden) return; extra[k].classList.add('off'); k = (k + 1) % extra.length; extra[k].classList.remove('off'); }, 2800);
     }
+    if (p.video) { var pv0 = im.appendChild(el('video')); pv0.muted = true; pv0.loop = true; pv0.playsInline = true; pv0.setAttribute('muted', ''); pv0.setAttribute('playsinline', ''); pv0.preload = 'metadata'; pv0.src = p.video; pv0.poster = p.img || ''; pv0.addEventListener('loadeddata', function () { pv0.play().catch(function () {}); }); }
     var tx = c.appendChild(el('div', 'tx'));
     var h = tx.appendChild(el('h3')); h.setAttribute('data-t', 'projects.' + i + '.title');
     var pp = tx.appendChild(el('p')); pp.setAttribute('data-t', 'projects.' + i + '.text');
-    var bt = tx.appendChild(el('a', 'btn')); bt.href = '#case-' + p.slug; bt.setAttribute('data-open', p.slug);
+    var bt = tx.appendChild(el('a', 'btn'));
+    if (p.href) { bt.href = p.href; bt.target = '_blank'; bt.rel = 'noopener'; bt.className += ' ext'; } else { bt.href = '#case-' + p.slug; bt.setAttribute('data-open', p.slug); }
     bt.appendChild(el('span')).setAttribute('data-t', 'works.open');
     c.setAttribute('data-i', i); deck.appendChild(c); cards.push(c);
   });
   $('#wTot').textContent = pad(N);
-  var oth = $('#othGrid'), OT = S.others || [], slots = Math.max(4, OT.length);
-  for (var oi = 0; oi < slots; oi++) {
-    var oc = el('div', 'oc'), od = OT[oi];
-    if (od) {
-      if (od.slug) { oc = el('a', 'oc full'); oc.href = '#case-' + od.slug; } else if (od.href) { oc = el('a', 'oc full ext'); oc.href = od.href; oc.target = '_blank'; oc.rel = 'noopener'; } else oc.className = 'oc full';
-      if (od.img) oc.appendChild(el('img')).src = od.img;
-      if (od.video) { var ov = el('video'); ov.muted = true; ov.loop = true; ov.playsInline = true; ov.setAttribute('muted', ''); ov.setAttribute('playsinline', ''); ov.preload = 'metadata'; ov.src = od.video; ov.poster = od.img || ''; oc.appendChild(ov); (function (v) { v.addEventListener('loadeddata', function () { v.play().catch(function () {}); }); })(ov); }
-      if (od.title) { var ob = oc.appendChild(el('b', null, esc(od.title))); ob.setAttribute('data-ot', od.title); }
-    }
-    oth.appendChild(oc);
-  }
 
   applyLang(); if (MQM.addEventListener) MQM.addEventListener("change", applyLang); else MQM.addListener(applyLang);
 
@@ -389,7 +379,7 @@
     }
   }
   function caseHTML(slug) {
-    var c = CASES[slug], i = S.projects.findIndex(function (p) { return p.slug === slug; }), nx = i < 0 ? '' : S.projects[(i + 1) % N].slug, pv = i < 0 ? '' : S.projects[(i - 1 + N) % N].slug;
+    var c = CASES[slug], i = S.projects.findIndex(function (p) { return p.slug === slug; }), NV = S.projects.map(function (p, k) { return p.slug ? k : -1; }).filter(function (k) { return k >= 0; }), vp = NV.indexOf(i), ni = i < 0 ? 0 : NV[(vp + 1) % NV.length], pi2 = i < 0 ? 0 : NV[(vp - 1 + NV.length) % NV.length], nx = i < 0 ? '' : S.projects[ni].slug, pv = i < 0 ? '' : S.projects[pi2].slug;
     var t = i < 0 ? '' : get('projects.' + i + '.title'), h = '<div class="cv-wrap"><div class="cv-top"><a class="btn cv-back" href="#works" data-cv-back><span>← ' + esc(get('works.back') || 'Усі проєкти') + '</span></a>';
     h += '<h1 class="cv-h">' + esc(c.title || t) + '</h1></div>' + (c.lead ? '<p class="cv-lead">' + (c.count ? esc(c.lead).replace(String(c.count.n), '<span class="cv-num" data-count="' + c.count.n + '">0</span>') : esc(c.lead)) + '</p>' : '');
     if (c.meta && c.meta.length) h += '<dl class="cv-meta">' + c.meta.map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>';
@@ -406,7 +396,7 @@
       else h += figsHTML(b.figs || [], b);
       h += '</section>';
     });
-    if (i >= 0) h += '<nav class="cv-nav"><a class="btn" href="#case-' + pv + '"><span>← ' + esc(get('projects.' + ((i - 1 + N) % N) + '.title')) + '</span></a><a class="btn" href="#case-' + nx + '"><span>' + esc(get('projects.' + ((i + 1) % N) + '.title')) + ' →</span></a></nav></div>'; else h += '</div>';
+    if (i >= 0) h += '<nav class="cv-nav"><a class="btn" href="#case-' + pv + '"><span>← ' + esc(get('projects.' + pi2 + '.title')) + '</span></a><a class="btn" href="#case-' + nx + '"><span>' + esc(get('projects.' + ni + '.title')) + ' →</span></a></nav></div>'; else h += '</div>';
     return h;
   }
   function toTop() { var de = document.documentElement, pv = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); de.scrollTop = 0; document.body.scrollTop = 0; requestAnimationFrame(function () { window.scrollTo(0, 0); requestAnimationFrame(function () { window.scrollTo(0, 0); de.style.scrollBehavior = pv; }); }); }
