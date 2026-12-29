@@ -565,3 +565,5 @@ a.oc.ext img{object-position:50% 0}
   .cv-figs.fx{gap:10px}
   .cv-figs.fx .cv-fig{flex-basis:calc((100% - 10px) / 2)}
 }
+.pc .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc .btn.ext span::after{content:" ↗"}
